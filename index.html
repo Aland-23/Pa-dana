@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Para Dana</title>
+
+<style>
+:root{
+  --azul:#1f3c88;
+  --celeste:#8fd3f4;
+  --rosado:#ffd6e8;
+  --negro:#0f0f0f;
+}
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--azul),var(--celeste),var(--rosado));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:system-ui, Arial, sans-serif;
+  overflow:hidden;
+}
+
+.wrap{
+  display:flex;
+  gap:14px;
+  align-items:center;
+  padding:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.mini{
+  font-size:1.2em;
+  color:var(--azul);
+  font-weight:900;
+  background:rgba(255,255,255,.95);
+  padding:10px 14px;
+  border-radius:12px;
+  border:2px solid var(--negro);
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+  text-align:center;
+}
+
+.card{
+  background:rgba(255,255,255,.92);
+  border-radius:16px;
+  padding:14px 12px 16px;
+  text-align:center;
+  max-width:320px;
+  width:100%;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+  border:2px solid var(--negro);
+  transform: scale(.92);
+  transition: all .4s ease;
+  opacity:0;
+  pointer-events:none;
+}
+.card.show{
+  opacity:1;
+  pointer-events:auto;
+  transform: scale(1);
+}
+
+.reveal{
+  opacity:0;
+  transform: translateY(10px) scale(.96);
+  transition: all .4s ease;
+  margin-top:8px;
+}
+.reveal.show{
+  opacity:1;
+  transform: translateY(0) scale(1);
+}
+
+.meme{
+  background:var(--negro);
+  color:#fff;
+  border-radius:12px;
+  padding:10px;
+  font-size:.95em;
+}
+
+.btn{
+  background:var(--negro);
+  color:white;
+  border:none;
+  padding:8px 12px;
+  border-radius:999px;
+  opacity:.9;
+}
+
+.nota{ font-size:.9em; color:#444; }
+
+/* Ramo 64x64 estilo Minecraft */
+.ramo{
+  width:128px;
+  height:192px;
+  cursor:pointer;
+  image-rendering: pixelated;
+  background:
+    linear-gradient(#ff4d6d 0 0) 32px 0/64px 64px no-repeat,
+    linear-gradient(#ffd166 0 0) 64px 0/64px 64px no-repeat,
+    linear-gradient(#7bdff2 0 0) 0 0/64px 64px no-repeat,
+
+    linear-gradient(#2a9d8f 0 0) 32px 64px/16px 64px no-repeat,
+    linear-gradient(#2a9d8f 0 0) 64px 64px/16px 64px no-repeat,
+
+    linear-gradient(#52b788 0 0) 16px 96px/32px 32px no-repeat,
+    linear-gradient(#52b788 0 0) 80px 96px/32px 32px no-repeat,
+
+    linear-gradient(#ff006e 0 0) 16px 128px/96px 16px no-repeat,
+    linear-gradient(#6d4c41 0 0) 24px 144px/80px 48px no-repeat;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,.3));
+  animation: flotar 2s infinite ease-in-out;
+}
+
+.meme-img{
+  max-width:160px;
+  width:50vw;
+  min-width:120px;
+  background:white;
+  border-radius:14px;
+  padding:6px;
+  border:2px solid var(--negro);
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+  opacity:0;
+  transform: scale(.9) translateY(10px);
+  transition: all .4s ease;
+}
+.meme-img.show{
+  opacity:1;
+  transform: scale(1) translateY(0);
+}
+
+@media (max-width:700px){
+  .wrap{ flex-direction:column; }
+}
+
+.emoji{
+  position:absolute;
+  bottom:-40px;
+  font-size:1.4em;
+  animation: subir 6s linear infinite;
+  opacity:.9;
+  pointer-events:none;
+}
+
+@keyframes flotar{
+  0%{ transform: translateY(0); }
+  50%{ transform: translateY(-6px); }
+  100%{ transform: translateY(0); }
+}
+@keyframes subir{
+  0%{ transform: translateY(0); opacity:0; }
+  10%{ opacity:1; }
+  100%{ transform: translateY(-120vh); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="mini">Para que no seas espectadora oe 😎</div>
+
+  <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:center;">
+    <div id="ramo" class="ramo"></div>
+    <img id="memeImg" src="meme.jpg" class="meme-img">
+  </div>
+
+  <div id="card" class="card">
+    <div id="r1" class="reveal meme">Yo: no tengo flores 💀</div>
+    <div id="r2" class="reveal">Pero...¿Crees que alguien más se tomaría el tiempo de hacer esto? 😔</div>
+    <button id="r3" class="reveal btn">Reclamar flores reales (NO DISPONIBLE)</button>
+    <div id="r4" class="reveal nota">Pero esto es con cariño 💙</div>
+  </div>
+
+</div>
+
+<!-- Audios locales -->
+<audio id="bg" src="fondo.mp3" loop></audio>
+<audio id="fx" src="toque.m4a"></audio>
+
+<script>
+const pasos = [
+  document.getElementById('r1'),
+  document.getElementById('r2'),
+  document.getElementById('r3'),
+  document.getElementById('r4')
+];
+let i = 0;
+
+const card = document.getElementById('card');
+const ramo = document.getElementById('ramo');
+const memeImg = document.getElementById('memeImg');
+const fx = document.getElementById('fx');
+const bg = document.getElementById('bg');
+const emojis = ["💙","💐","🌸","🌷","😂","✨","💖","🌼"];
+
+// Música de fondo: se activa con el primer toque (requisito de móviles)
+document.body.addEventListener("click", () => {
+  if (bg.paused) {
+    bg.volume = 0.15;
+    bg.play().catch(()=>{});
+  }
+}, { once: true });
+
+ramo.addEventListener('click', () => {
+  card.classList.add('show');
+
+  if (i < pasos.length) {
+    pasos[i].classList.add('show');
+    i++;
+  } else {
+    memeImg.classList.add('show');
+    fx.currentTime = 0;
+    fx.play().catch(()=>{});
+  }
+});
+
+function crearEmoji(){
+  const e = document.createElement('div');
+  e.className = 'emoji';
+  e.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left = Math.random()*100 + 'vw';
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 7000);
+}
+setInterval(crearEmoji, 1200);
+</script>
+
+</body>
+</html>
